@@ -6,7 +6,8 @@ export const TASKS: {id:Task; label:string}[] = [
   {id:"workflow",label:"Normalize + frequency"}
 ];
 export type Dependency = {id:string; task:Task; mode:"execute"|"reuse"};
-export type TextResult = {id:string; task:Task; inputHash:string; outputHash:string; output:string; words:number; characters:number; mode:"execute"|"reuse"; elapsedMs:number; dependencies:Dependency[]};
+export type CoreArtifact = {schema:"velure:artifact@1";id:string;task:"velure:text-analysis@1";words:number;characters:number;outputDigest:string};
+export type TextResult = {coreArtifact?:CoreArtifact;id:string; task:Task; inputHash:string; outputHash:string; output:string; words:number; characters:number; mode:"execute"|"reuse"; elapsedMs:number; dependencies:Dependency[]};
 type Artifact = Omit<TextResult,"mode"|"elapsedMs">;
 const cache = new Map<string,Artifact>();
 let queue:Promise<unknown> = Promise.resolve();
@@ -18,7 +19,7 @@ export async function checkIntegrity(result:TextResult):Promise<boolean> {
   return await digest(result.output) === result.outputHash;
 }
 function copy(a:Artifact,mode:TextResult["mode"],start:number):TextResult {
-  return {...a,dependencies:a.dependencies.map(d=>({...d})),mode,elapsedMs:Math.max(0,now()-start)};
+  return {...a,coreArtifact:a.coreArtifact?{...a.coreArtifact}:undefined,dependencies:a.dependencies.map(d=>({...d})),mode,elapsedMs:Math.max(0,now()-start)};
 }
 async function execute(task:Task,input:string):Promise<TextResult> {
   const start=now();
@@ -42,7 +43,13 @@ async function execute(task:Task,input:string):Promise<TextResult> {
     dependencies.push({id:normalized.id,task:normalized.task,mode:normalized.mode},{id:frequency.id,task:frequency.task,mode:frequency.mode});
     output=frequency.output;
   }
-  const artifact:Artifact={id,task,inputHash,outputHash:await digest(output),output,words,characters,dependencies};
+  let coreArtifact:CoreArtifact|undefined;
+  if(task==="text-analysis"){
+    const schema="velure:artifact@1",coreTask="velure:text-analysis@1";
+    const coreId=await digest(JSON.stringify([coreTask,input]));
+    coreArtifact={schema,id:coreId,task:coreTask,words,characters,outputDigest:await digest(JSON.stringify([schema,coreId,coreTask,words,characters]))};
+  }
+  const artifact:Artifact={id,task,inputHash,outputHash:await digest(output),output,words,characters,dependencies,coreArtifact};
   cache.set(id,artifact);
   return copy(artifact,"execute",start);
 }

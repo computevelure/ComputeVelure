@@ -530,7 +530,7 @@ export const DEFAULT_TESTIMONIALS_HEADING = {label:"Research directions",title:"
 export const DEFAULT_TESTIMONIALS = [{name:"Artificial intelligence",role:"Proposed use case",quote:"Reuse compatible embeddings and preprocessing outputs across independent workflows."},{name:"Blockchain analytics",role:"Proposed use case",quote:"Reuse normalized transaction datasets when chain snapshots and transformation rules match."},{name:"Scientific research",role:"Proposed use case",quote:"Share deterministic matrix and simulation outputs with explicit reproducibility requirements."},{name:"Software engineering",role:"Proposed use case",quote:"Find compatible build artifacts without repeating identical work."},{name:"Zero-knowledge",role:"Proposed use case",quote:"Reuse proofs only when statements, formats and verification contexts match."},{name:"Autonomous agents",role:"Proposed use case",quote:"Discover and request compatible computational outputs through a future developer interface."}] as SttTestimonial[]
 export const DEFAULT_TESTIMONIALS_PHOTO = chromatic("80% 50%")
 export const DEFAULT_CTA = {title:"Build beyond the first computation",text:"Explore reusable computation and inspect real local outputs in Velure Studio.",primary:"Explore Studio",secondary:"Follow on X",photo:chromatic("30% 85%"),flags:true} as SttCta
-export const DEFAULT_FOOTER = {text:"Compute Once. Build Beyond. An open infrastructure concept for reusable computation.",columns:[{title:"Explore",links:[{label:"Protocol",href:"#protocol"},{label:"Studio",href:"#studio"},{label:"Capabilities",href:"#capabilities"}]},{title:"Project",links:[{label:"X / @VelureCompute",href:PROJECT.xUrl},{label:"Developer source",href:"https://github.com/computevelure/velure-core"},{label:"Use cases",href:"#use-cases"}]}],social:[{label:"X / @VelureCompute",icon:"x",href:PROJECT.xUrl}],legal:"Product preview. Template by Kedhareswer Naidu (MIT, per supplied README).",photo:chromatic("85% 10%")} as SttFooter
+export const DEFAULT_FOOTER = {text:"Compute Once. Build Beyond. An open infrastructure concept for reusable computation.",columns:[{title:"Explore",links:[{label:"Protocol",href:"#protocol"},{label:"Studio",href:"#studio"},{label:"Capabilities",href:"#capabilities"}]},{title:"Project",links:[{label:"X / @VelureCompute",href:PROJECT.xUrl},{label:"Developer source",href:"https://github.com/computevelure"},{label:"Use cases",href:"#use-cases"}]}],social:[{label:"X / @VelureCompute",icon:"x",href:PROJECT.xUrl}],legal:"Product preview. Template by Kedhareswer Naidu (MIT, per supplied README).",photo:chromatic("85% 10%")} as SttFooter
 // #endregion content
 
 /* ------------------------------------------------------------------ */
@@ -1028,13 +1028,14 @@ function UsersView({ users, setUsers, reduced }: { users: SttUser[]; setUsers: (
   const [task,setTask] = React.useState<Task>("text-analysis")
   const [busy,setBusy] = React.useState(false)
   const [integrity,setIntegrity] = React.useState("")
+  const [exportStatus,setExportStatus] = React.useState("")
   const [taskError, setTaskError] = React.useState("")
   const [todosOpen, setTodosOpen] = React.useState(true)
   const detailRef = React.useRef(null as HTMLDivElement | null)
   const listRef = React.useRef(null as HTMLDivElement | null)
   const rows = filterUsers(users, query, role)
   const user = users.find((u) => u.id === selected) || null
-  React.useEffect(()=>setIntegrity(""),[selected])
+  React.useEffect(()=>{setIntegrity("");setExportStatus("")},[selected])
 
   React.useEffect(() => {
     if (reduced || !detailRef.current) return
@@ -1149,6 +1150,7 @@ function UsersView({ users, setUsers, reduced }: { users: SttUser[]; setUsers: (
               <div className="stt-mini-label">Output</div><pre>{user.result.output}</pre>
               {user.result.dependencies.length>0 && <><div className="stt-mini-label">Dependency graph</div><div className="stt-dependency-chain">{user.result.dependencies.map(d=><div key={d.id}><strong>{d.task}</strong><small>{d.id.slice(0,16)} · {d.mode} on creation</small></div>)}<div><strong>Workflow output</strong><small>{user.result.id.slice(0,16)}</small></div></div></>}
               <button type="button" className="stt-btn stt-btn-light stt-btn-sm" onClick={async()=>{try{setIntegrity(await checkIntegrity(user.result!)?"Output hash matches":"Output hash mismatch")}catch{setIntegrity("Integrity check unavailable")}}}>Check integrity</button><small role="status">{integrity}</small>
+              {user.result.coreArtifact && <><div className="stt-mini-label">Portable core artifact</div><dl><div><dt>Core identity</dt><dd>{user.result.coreArtifact.id}</dd></div><div><dt>Core output digest</dt><dd>{user.result.coreArtifact.outputDigest}</dd></div></dl><button type="button" className="stt-btn stt-btn-light stt-btn-sm" onClick={()=>{try{const record=user.result!.coreArtifact!;const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)+"\\n"],{type:"application/json"}));const link=document.createElement("a");link.href=url;link.download="velure-artifact-"+record.id.slice(0,16)+".json";document.body.appendChild(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);setExportStatus("Export requested")}catch{setExportStatus("Export unavailable")}}}>Export JSON</button><small role="status">{exportStatus}</small></>}
             </div>}
             <div className="stt-metric">
               <span className="stt-metric-ic"><Icon name="briefcase" size={13} /></span>

@@ -19,7 +19,14 @@ jobs:
         with:
           node-version: '22'
       - run: npm install
+      - uses: actions/checkout@v4
+        with:
+          repository: computevelure/velure-core
+          ref: 53a9d3944e170ad5f31030e4b22758d2a515146f
+          path: .core-reference
       - run: node tests/resolver.test.cjs
+        env:
+          VELURE_CORE_PATH: .core-reference/src/resolver.mjs
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
