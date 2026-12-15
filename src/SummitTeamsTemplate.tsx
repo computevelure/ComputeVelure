@@ -2205,16 +2205,17 @@ function LogoGlyph({ glyph }: { glyph: SttLogo["glyph"] }) {
 
 const STT_CSS = `
 .stt-chromatic{isolation:isolate}
-.stt-chromatic::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 82% 10%,#2563EB 0%,#0635BE 24%,transparent 57%),radial-gradient(ellipse at 8% 90%,#A9C5EF 0%,#0635BE 22%,transparent 52%),#05060D;z-index:-1}
-.stt-chromatic .stt-photo-img{filter:none}
-.stt-chromatic[data-tone="alpenglow"] .stt-photo-img{transform:scale(1.12) rotate(180deg);filter:brightness(.78)}
-.stt-chromatic[data-tone="lake"] .stt-photo-img{transform:scale(1.05);filter:brightness(.9)}
-.stt-chromatic[data-tone="haze"] .stt-photo-img{transform:scaleX(-1) scale(1.1);filter:brightness(.82)}
-.stt-chromatic[data-tone="night"] .stt-photo-img{transform:scale(1.12) rotate(180deg);filter:brightness(.68)}
-.stt-chromatic[data-variant="2"] .stt-photo-img{filter:brightness(.82)}
-.stt-chromatic[data-variant="13"] .stt-photo-img{transform:scaleX(-1) scale(1.12);filter:brightness(.73)}
-.stt-chromatic[data-variant="8"] .stt-photo-img{filter:brightness(1.1)}
-.stt-hero-glow::after{content:"";position:absolute;inset:0;background-image:url("${ASSET_BASE}assets/chromatic-reference.webp");background-size:cover;background-position:center;opacity:.25;mix-blend-mode:screen}
+.stt-chromatic::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 78% 14%,rgba(37,99,235,.78) 0%,rgba(6,53,190,.58) 26%,transparent 63%),radial-gradient(ellipse at 12% 86%,rgba(169,197,239,.18) 0%,rgba(6,53,190,.42) 28%,transparent 61%),#05060D;z-index:-1}
+.stt-chromatic .stt-photo-img{transform:scale(1.25);filter:blur(36px) saturate(.86) brightness(.85)}
+.stt-chromatic[data-tone="alpenglow"] .stt-photo-img{transform:scale(1.28) rotate(180deg);filter:blur(38px) saturate(.8) brightness(.78)}
+.stt-chromatic[data-tone="lake"] .stt-photo-img{transform:scale(1.28);filter:blur(42px) saturate(.9) brightness(.88)}
+.stt-chromatic[data-tone="haze"] .stt-photo-img{transform:scale(-1.28,1.28);filter:blur(38px) saturate(.8) brightness(.8)}
+.stt-chromatic[data-tone="night"] .stt-photo-img{transform:scale(1.28) rotate(180deg);filter:blur(44px) saturate(.8) brightness(.7)}
+.stt-chromatic[data-variant="2"] .stt-photo-img{transform:scale(1.25);filter:blur(48px) saturate(.9) brightness(.84)}
+.stt-chromatic[data-variant="13"] .stt-photo-img{transform:scale(-1.28,1.28);filter:blur(44px) saturate(.75) brightness(.72)}
+.stt-chromatic[data-variant="8"] .stt-photo-img{transform:scale(1.5);filter:blur(16px) saturate(.85) brightness(1.05)}
+.stt-chromatic:not([data-variant="8"])::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(145deg,rgba(5,6,13,.26),rgba(8,20,63,.08) 40%,rgba(5,6,13,.4)),radial-gradient(ellipse at center,transparent 30%,rgba(5,6,13,.24) 100%)}
+.stt-hero-glow::after{content:"";position:absolute;inset:-8%;background-image:url("${ASSET_BASE}assets/chromatic-reference.webp");background-size:cover;background-position:center;filter:blur(50px) saturate(.85);opacity:.12;mix-blend-mode:screen}
 .stt-rail-logo .stt-mark{margin:auto}
 
 .stt-root{--stt-bg:#05060D;--stt-panel:#08143F;--stt-panel-2:#101E46;--stt-panel-3:#152450;--stt-line:rgba(255,255,255,.08);--stt-line-2:rgba(255,255,255,.14);--stt-text:#FAFAFA;--stt-mute:rgba(245,243,239,.6);--stt-dim:rgba(245,243,239,.38);--stt-ok:#5ad08a;--stt-r:22px;position:relative;min-height:var(--stt-h);background:var(--stt-bg);color:var(--stt-text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;isolation:isolate;text-align:left}
@@ -2637,6 +2638,8 @@ const STT_CSS = `
 .stt-hero-media .stt-range{top:9%}
 .stt-photo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;opacity:0;transition:opacity 1.1s ease}
 .stt-photo[data-state="ready"] .stt-photo-img{opacity:1}
+.stt-chromatic[data-state="ready"] .stt-photo-img{opacity:.46}
+.stt-chromatic[data-variant="8"][data-state="ready"] .stt-photo-img{opacity:.65}
 .stt-avatar{position:relative;display:inline-grid;place-items:center;flex:none;border-radius:50%;overflow:hidden;color:#fff;font-weight:600;letter-spacing:.02em}
 .stt-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 
