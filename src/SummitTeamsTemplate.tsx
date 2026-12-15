@@ -529,8 +529,8 @@ export const DEFAULT_PLANS = [{id:"data",name:"Data transformation",blurb:"A det
 export const DEFAULT_TESTIMONIALS_HEADING = {label:"Research directions",title:"One computation. Many possibilities.",text:"Potential use cases for Velure, not customer testimonials or existing integrations."}
 export const DEFAULT_TESTIMONIALS = [{name:"Artificial intelligence",role:"Proposed use case",quote:"Reuse compatible embeddings and preprocessing outputs across independent workflows."},{name:"Blockchain analytics",role:"Proposed use case",quote:"Reuse normalized transaction datasets when chain snapshots and transformation rules match."},{name:"Scientific research",role:"Proposed use case",quote:"Share deterministic matrix and simulation outputs with explicit reproducibility requirements."},{name:"Software engineering",role:"Proposed use case",quote:"Find compatible build artifacts without repeating identical work."},{name:"Zero-knowledge",role:"Proposed use case",quote:"Reuse proofs only when statements, formats and verification contexts match."},{name:"Autonomous agents",role:"Proposed use case",quote:"Discover and request compatible computational outputs through a future developer interface."}] as SttTestimonial[]
 export const DEFAULT_TESTIMONIALS_PHOTO = photo("1500534314209-a25ddb2bd429", "Seven layers of blue ridges in evening haze", 1600)
-export const DEFAULT_CTA = {title:"Build beyond the first computation",text:"Explore the Velure product preview and its proposed computational economy.",primary:"Explore Studio",secondary:"Contract address",photo:photo("1519681393784-d120267933ba", "A snowy mountain under a sky full of stars", 2000, "50% 70%"),flags:true} as SttCta
-export const DEFAULT_FOOTER = {text:"Compute Once. Build Beyond. An open infrastructure concept for reusable computation.",columns:[{title:"Explore",links:[{label:"Protocol",href:"#protocol"},{label:"Studio",href:"#studio"},{label:"Economy",href:"#economy"}]},{title:"Project",links:[{label:"X (planned handle)",href:PROJECT.xUrl},{label:"Use cases",href:"#use-cases"}]}],social:[{label:"X (planned handle)",icon:"x",href:PROJECT.xUrl}],legal:"Product preview. Template by Kedhareswer Naidu (MIT, per supplied README).",photo:photo("1464822759023-fed622ff2c3b", "Pines and river flats below a snowy range", 2400, "50% 35%")} as SttFooter
+export const DEFAULT_CTA = {title:"Build beyond the first computation",text:"Explore the Velure product preview and its proposed computational economy.",primary:"Explore Studio",secondary:"Follow on X",photo:photo("1519681393784-d120267933ba", "A snowy mountain under a sky full of stars", 2000, "50% 70%"),flags:true} as SttCta
+export const DEFAULT_FOOTER = {text:"Compute Once. Build Beyond. An open infrastructure concept for reusable computation.",columns:[{title:"Explore",links:[{label:"Protocol",href:"#protocol"},{label:"Studio",href:"#studio"},{label:"Economy",href:"#economy"}]},{title:"Project",links:[{label:"X / @VelureCompute",href:PROJECT.xUrl},{label:"Use cases",href:"#use-cases"}]}],social:[{label:"X / @VelureCompute",icon:"x",href:PROJECT.xUrl}],legal:"Product preview. Template by Kedhareswer Naidu (MIT, per supplied README).",photo:photo("1464822759023-fed622ff2c3b", "Pines and river flats below a snowy range", 2400, "50% 35%")} as SttFooter
 // #endregion content
 
 /* ------------------------------------------------------------------ */
@@ -573,7 +573,7 @@ function Icon({ name, size = 16, className }: { name: IconName; size?: number; c
     case "list": return <svg {...p}><path d="M9 6.5h11M9 12h11M9 17.5h11" /><path d="M4 6.5h.01M4 12h.01M4 17.5h.01" strokeWidth="2.6" /></svg>
     case "instagram": return <svg {...p}><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.2 6.8h.01" strokeWidth="2.4" /></svg>
     case "tiktok": return <svg {...p}><path d="M14 3.5v11.2a3.8 3.8 0 11-3.8-3.8" /><path d="M14 3.5c.5 2.8 2.4 4.6 5.5 4.8" /></svg>
-    case "x": return <svg {...p}><path d="M4 4l16 16M20 4L4 20" /></svg>
+    case "x": return <svg {...p} fill="currentColor" stroke="none"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.3L5.5 22H2.3l7.3-8.4L1.9 2h6.5l4.5 6.7L18.9 2Zm-1.1 18h1.7L7.5 3.9H5.7L17.8 20Z"/></svg>
     case "linkedin": return <svg {...p}><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="M8 10.5V16M8 7.8v.01M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.6V16" /></svg>
   }
 }
@@ -1819,25 +1819,29 @@ function PrayerFlags() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Waitlist dialog                                                     */
+/* Social popup                                                        */
 /* ------------------------------------------------------------------ */
 
-function Waitlist({ open, onClose, reduced }: { open:boolean; onClose:()=>void; reduced:boolean }) {
-  const boxRef = React.useRef<HTMLDivElement|null>(null)
-  const [copied,setCopied] = React.useState(false)
-  const [error,setError] = React.useState(false)
+function SocialPopup() {
+  const [open,setOpen] = React.useState(false)
+  const wrapRef = React.useRef<HTMLDivElement|null>(null)
+  const buttonRef = React.useRef<HTMLButtonElement|null>(null)
+  const popupId = React.useId()
   React.useEffect(()=>{
     if(!open) return
-    setCopied(false); setError(false)
-    const prev = document.activeElement as HTMLElement|null
-    const onKey = (e:KeyboardEvent)=>{if(e.key==="Escape") onClose()}
-    window.addEventListener("keydown",onKey)
-    if(boxRef.current && !reduced) gsap.fromTo(boxRef.current,{opacity:0,y:24,scale:.96},{opacity:1,y:0,scale:1,duration:.5,ease:"power3.out"})
-    boxRef.current?.querySelector("button")?.focus()
-    return ()=>{window.removeEventListener("keydown",onKey);prev?.focus()}
+    const outside = (e:PointerEvent)=>{if(!wrapRef.current?.contains(e.target as Node))setOpen(false)}
+    const key = (e:KeyboardEvent)=>{if(e.key==="Escape"){setOpen(false);buttonRef.current?.focus()}}
+    document.addEventListener("pointerdown",outside)
+    document.addEventListener("keydown",key)
+    return ()=>{document.removeEventListener("pointerdown",outside);document.removeEventListener("keydown",key)}
   },[open])
-  if(!open)return null
-  return <div className="stt-modal" role="presentation" onMouseDown={e=>e.target===e.currentTarget&&onClose()}><div className="stt-dialog" ref={boxRef} role="dialog" aria-modal="true" aria-labelledby="stt-wl-title"><button type="button" className="stt-icon-btn stt-dialog-x" aria-label="Close" onClick={onClose}><Icon name="close" size={13}/></button><BrandMark size={34}/><h3 id="stt-wl-title">$VELURE</h3><p>{PROJECT.contractAddress ? "Contract address" : "Contract address has not been announced."}</p><div className="stt-wl-field"><input aria-label="Contract address" readOnly value={PROJECT.contractAddress || "Not announced"}/></div><span className="stt-wl-err" aria-live="polite">{error?"Clipboard unavailable; select and copy the address manually.":""}</span><button className="stt-btn stt-btn-light stt-btn-block" disabled={!PROJECT.contractAddress} onClick={async()=>{try{await navigator.clipboard.writeText(PROJECT.contractAddress);setCopied(true)}catch{setError(true)}}}>{copied?"Copied":"Copy address"}</button></div></div>
+  return <div className="stt-x-wrap" ref={wrapRef}>
+    <button ref={buttonRef} type="button" className="stt-x-trigger" aria-label="Velure Compute on X" aria-expanded={open} aria-controls={popupId} onClick={()=>setOpen(v=>!v)}><Icon name="x" size={17}/></button>
+    {open && <div className="stt-x-pop" id={popupId}>
+      <span className="stt-x-caption">FOLLOW VELURE</span>
+      <a className="stt-x-profile" href={PROJECT.xUrl} target="_blank" rel="noopener noreferrer" onClick={()=>setOpen(false)}><BrandMark size={26}/><span><strong>Velure Compute</strong><small>@VelureCompute</small></span><Icon name="x" size={14}/></a>
+    </div>}
+  </div>
 }
 
 /* ------------------------------------------------------------------ */
@@ -1848,7 +1852,6 @@ export default function SummitTeamsTemplate(props: SummitTeamsTemplateProps) {
   const {
     brand = DEFAULT_BRAND,
     nav = DEFAULT_NAV,
-    login = "CA",
     hero = DEFAULT_HERO,
     logos = DEFAULT_LOGOS,
     how = DEFAULT_HOW,
@@ -1875,7 +1878,6 @@ export default function SummitTeamsTemplate(props: SummitTeamsTemplateProps) {
   } = props
   const reduced = useReducedMotion()
   const uid = "stt" + React.useId().replace(/[^a-zA-Z0-9]/g, "")
-  const [waitlist, setWaitlist] = React.useState(false)
   const [menu, setMenu] = React.useState(false)
   const [current, setCurrent] = React.useState("top" as SttSection)
   const rootRef = React.useRef(null as HTMLDivElement | null)
@@ -2059,7 +2061,7 @@ export default function SummitTeamsTemplate(props: SummitTeamsTemplateProps) {
               ))}
             </nav>
             <div className="stt-nav-cta">
-              <a href="#" className="stt-login" onClick={(e) => {e.preventDefault();setMenu(false);setWaitlist(true)}}>{login}</a>
+              <SocialPopup />
               <button type="button" className="stt-btn stt-btn-light stt-btn-sm" onClick={() => go("features")}>{hero.cta}</button>
               <button type="button" className="stt-icon-btn stt-burger" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu(!menu)}>
                 <Icon name={menu ? "close" : "menu"} size={16} />
@@ -2073,7 +2075,6 @@ export default function SummitTeamsTemplate(props: SummitTeamsTemplateProps) {
                   {l.label} <Icon name="arrow" size={14} />
                 </a>
               ))}
-              <a href="#" onClick={(e) => {e.preventDefault();setMenu(false);setWaitlist(true)}}>{login}</a>
             </div>
           )}
         </div>
@@ -2159,9 +2160,7 @@ export default function SummitTeamsTemplate(props: SummitTeamsTemplateProps) {
                 <button type="button" className="stt-btn stt-btn-dark" onClick={() => (onCta ? onCta("primary") : go("features"))}>
                   {cta.primary}
                 </button>
-                <button type="button" className="stt-btn stt-btn-light" onClick={() => onCta ? onCta("secondary") : setWaitlist(true)}>
-                  {cta.secondary}
-                </button>
+                <a className="stt-btn stt-btn-light" href={PROJECT.xUrl} target="_blank" rel="noopener noreferrer">{cta.secondary}</a>
               </div>
             </div>
           </div>
@@ -2221,7 +2220,6 @@ export default function SummitTeamsTemplate(props: SummitTeamsTemplateProps) {
         </div>
       </footer>
 
-      <Waitlist open={waitlist} onClose={() => setWaitlist(false)} reduced={reduced} />
     </div>
   )
 }
@@ -2288,8 +2286,18 @@ const STT_CSS = `
 .stt-links a[aria-current]{color:#fff}
 .stt-links a[aria-current]::after{content:"";position:absolute;left:50%;bottom:1px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--stt-accent)}
 .stt-nav-cta{display:flex;align-items:center;gap:6px;justify-self:end}
-.stt-login{padding:7px 12px;font-size:13.5px;color:rgba(255,255,255,.85)}
-.stt-login:hover{color:#fff}
+.stt-x-wrap{position:relative;flex:none;z-index:2}
+.stt-x-trigger{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.24);border-radius:50%;color:#fff;background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(34,76,170,.14));box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 5px 18px rgba(0,0,0,.16);-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);cursor:pointer;transition:transform .24s,background .24s,box-shadow .24s}
+.stt-x-trigger:hover,.stt-x-trigger[aria-expanded="true"]{background:rgba(95,139,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 20px rgba(38,99,235,.25);transform:translateY(-1px)}
+.stt-x-trigger:focus-visible,.stt-x-profile:focus-visible{outline:2px solid #A9C5EF;outline-offset:3px}
+.stt-x-pop{position:absolute;top:calc(100% + 10px);right:0;width:226px;padding:12px;border-radius:18px;border:1px solid rgba(169,197,239,.23);background:linear-gradient(145deg,rgba(21,40,87,.96),rgba(5,6,13,.95));box-shadow:0 16px 36px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);animation:stt-pop .24s cubic-bezier(.2,.8,.2,1)}
+.stt-x-caption{display:block;margin:1px 3px 9px;color:#A9C5EF;font-size:9px;letter-spacing:.15em}
+.stt-x-profile{display:flex;align-items:center;gap:10px;padding:8px 7px;border-radius:11px;color:white;transition:background .2s}
+.stt-x-profile:hover{background:rgba(255,255,255,.09)}
+.stt-x-profile>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.stt-x-profile strong{font-size:13px;font-weight:600;white-space:nowrap}
+.stt-x-profile small{font-size:11px;color:#A9C5EF}
+@media(prefers-reduced-motion:reduce){.stt-x-pop{animation:none}.stt-x-trigger,.stt-x-profile{transition:none}}
 .stt-burger{display:none}
 .stt-sheet{display:none}
 
@@ -2698,7 +2706,7 @@ const STT_CSS = `
 }
 @media (max-width:760px){
 .stt-root{font-size:14px}
-.stt-login,.stt-nav-cta .stt-btn{display:none}
+.stt-nav-cta .stt-btn{display:none}
 .stt-nav{padding:14px 14px 0}
 .stt-hero{padding:8px}
 .stt-hero-frame{height:calc(max(var(--stt-h),660px) - 16px)}
