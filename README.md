@@ -29,17 +29,17 @@ npm run preview
 
 ## Project configuration
 
-`src/project.ts`: CA intentionally blank; copy disabled until configured. X URL is the planned handle, not independently verified. Domain and repository remain blank because neither was confirmed. Do not insert an unverified address. No production credentials required.
+`src/project.ts`: The CA interface has been removed. The X URL uses the project-owner supplied handle @VelureCompute. No contract address is displayed. No production credentials required.
 
 ## Adaptation and validation
 
 - Original layout, scroll-driven animation code, hero clip and parallax, auto-advancing steps, carousel, marquees, chart transitions, workflow FLIP animations, pricing card effects, flags and footer motion retained in source. Original mountain imagery retained and color-graded in blue; the supplied chromatic background is layered into the existing hero glow. External photo URLs remain from the template; the original seeded Canvas fallback remains. Remote photo availability was not tested.
 - Logo mark extracted from the original supplied image by pixel alpha masking and cropping; no vector redrawing. Original reference assets included.
-- Demo partners replaced by protocol components; testimonials replaced by proposed use cases; pricing replaced by explicitly hypothetical execution/reuse comparisons. No live network metrics, customer reviews or partnerships are asserted.
-- Studio has a real local deterministic text-analysis/cache demonstration; the seeded artifacts, chart, workflow, policy toggles and economics are illustrative. UI policy flags do not enforce the local resolver cache. No backend, blockchain, SDK, network settlement or actual attestations included.
-- Original waitlist dialog reused as CA dialog. No collection of emails. Original CTA links now navigate to Studio or the CA dialog. X links use the candidate handle.
+- Demo partners replaced by protocol components; testimonials replaced by proposed use cases; pricing cards adapted into Compute, Reuse and Verify capability cards. No live network metrics, customer reviews or partnerships are asserted.
+- Studio supports four deterministic local tasks, an artifact inspector and actual session activity. Seeded artifacts, workflow board and policy toggles are illustrative. UI policy flags do not enforce the local resolver cache. No backend, blockchain, SDK, network settlement or actual attestations included.
+- Original waitlist/CA dialog removed. Compact glass X popup links to @VelureCompute. Capability cards navigate to Studio; no price or sale UI remains.
 - PASS: TypeScript syntax transpilation (all active .ts/.tsx files and Vite config); unit tests for SHA-256 identity, initial computation, repeated exact match and different-input miss; output counts.
-- BLOCKED: Full type check and Vite production build because React, React DOM, GSAP, Vite and their type packages are not installed and registry DNS resolution failed in the creation environment. No lockfile or dist was generated. Browser runtime, desktop/mobile rendering, visual comparison and end-to-end interactions are untested. The archive is a source preview candidate, not a verified production-ready build. Install dependencies and complete verification before deployment.
+- GitHub Actions has successfully built and deployed V2. Browser runtime, desktop/mobile rendering, visual comparison and end-to-end interactions have not been independently verified. Subsequent revisions require their own build and deployment checks.
 
 ## Attribution
 

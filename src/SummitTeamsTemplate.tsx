@@ -513,7 +513,7 @@ const photo = (id: string, alt: string, w: number, focus = "50% 50%") => ({ src:
 const face = (id: string) => UNSPLASH + id + "?auto=format&fit=crop&w=160&h=160&q=80&crop=faces"
 
 export const DEFAULT_BRAND = { name: "Velure Compute", tagline: "Open infrastructure for reusable computation." }
-export const DEFAULT_NAV = [{label:"Protocol",to:"how"},{label:"Studio",to:"features"},{label:"Economy",to:"pricing"},{label:"Use cases",to:"testimonials"}] as SttNavLink[]
+export const DEFAULT_NAV = [{label:"Protocol",to:"how"},{label:"Studio",to:"features"},{label:"Capabilities",to:"pricing"},{label:"Use cases",to:"testimonials"}] as SttNavLink[]
 export const DEFAULT_HERO = {eyebrow:"Reusable computation",eyebrowTag:"Product preview",eyebrowFaces:[],title:["Compute Once.","Build Beyond."],text:"A proposed open infrastructure for finding, verifying and reusing computational work.",cta:"Explore Studio",photo:photo("1506905925346-21bda4d32df4", "Snowy peaks rising out of a sea of cloud at sunrise", 2400, "50% 60%")} as SttHero
 export const DEFAULT_LOGOS = [{name:"IDENTITY",glyph:"ring",style:"caps"},{name:"ARTIFACTS",glyph:"s",style:"bold"},{name:"VERIFICATION",glyph:"drop",style:"light"},{name:"COMPOSITION",glyph:"wave",style:"mono"},{name:"SETTLEMENT",glyph:"burst",style:"bold"}] as SttLogo[]
 export const DEFAULT_HOW = {label:"The protocol",title:"Make computation reusable",text:"Identify a task, find compatible results, check requirements and resolve the output. Explore the proposed flow below.",cta:"Explore Studio",photo:photo("1469474968028-56623f02e42e", "Late light pouring over a mountain ridge", 1600, "50% 40%")}
@@ -526,13 +526,13 @@ export const DEFAULT_ACTIVITY = {ranges:[{label:"7D",values:[42,48,45,60,58,72,6
 export const DEFAULT_STAGES = ["Requested","Resolved","Checked","Ready"]
 export const DEFAULT_DEALS = ["Normalize inputs","Prepare embeddings","Build WASM","Aggregate output","Inspect snapshot","Compute summary"].map((name,i)=>({id:"d"+i,name,company:"Task "+(i+1),value:(i+1)*10,stage:i%4,owner:"V"+(i+1)})) as SttDeal[]
 export const DEFAULT_ACCESS = {roles:["Producer","Consumer","Verifier"],permissions:[{label:"Publish artifact",grants:[true,false,false]},{label:"Read metadata",grants:[true,true,true]},{label:"Retrieve output",grants:[true,true,false]},{label:"Review evidence",grants:[true,false,true]},{label:"Update policy",grants:[true,false,false]}]} as SttAccess
-export const DEFAULT_PRICING = {label:"Economic model / illustration",title:"The economics of reuse",text:"Compare hypothetical execution costs with reuse at 20% of original cost. This is not pricing, a sale, or live settlement.",monthlyLabel:"New execution",yearlyLabel:"Reuse scenario",discount:0.8,ribbon:"Illustrative model",note:"Hypothetical cost per request.",ribbonPhoto:photo("1464822759023-fed622ff2c3b", "Pines and river flats below a snowy range", 900, "50% 40%")} as SttPricing
-export const DEFAULT_PLANS = [{id:"data",name:"Data transformation",blurb:"A deterministic preprocessing task.",price:10,unit:"Per request",icon:"bolt",cta:"Select scenario",features:["Fixed input snapshot","Versioned code","Compatible runtime","Output integrity"]},{id:"analysis",name:"Research analysis",blurb:"Reusable numerical workloads.",price:25,unit:"Per request",icon:"flag",cta:"Select scenario",featured:true,features:["Pinned dependencies","Repeatable execution","Provenance manifest","Access policy"]},{id:"proof",name:"Proof generation",blurb:"A compatible public statement.",price:50,unit:"Per request",icon:"spark",cta:"Select scenario",features:["Fixed statement","Matching proof system","Verification requirements","Artifact availability"]}] as SttPlan[]
+export const DEFAULT_PRICING = {label:"Core capabilities",title:"A better way to compute.",text:"Execute deterministic tasks, reuse compatible outputs and inspect the integrity of computational artifacts — all in the local Velure Studio.",monthlyLabel:"",yearlyLabel:"",discount:0,ribbon:"Computational reuse",note:"Available in the local Studio",ribbonPhoto:photo("1464822759023-fed622ff2c3b", "Pines and river flats below a snowy range", 900, "50% 40%")} as SttPricing
+export const DEFAULT_PLANS = [{id:"compute",name:"Deterministic execution",blurb:"Turn a computational request into a reproducible local output.",price:0,unit:"Execution",icon:"bolt",cta:"Explore computation",features:["Text analysis and normalization","Word frequency","Versioned task identity","Local output generation"]},{id:"reuse",name:"Reusable artifacts",blurb:"Resolve compatible work without repeating the same task.",price:0,unit:"Resolution",icon:"flag",cta:"Explore reuse",featured:true,features:["Exact-match request identity","Session-local artifact cache","Composable task dependencies","Actual session reuse metrics"]},{id:"verify",name:"Artifact integrity",blurb:"Inspect outputs and check their integrity before reuse.",price:0,unit:"Inspection",icon:"spark",cta:"Explore verification",features:["Input and output SHA-256","Full artifact identity","Output digest verification","Dependency inspection"]}] as SttPlan[]
 export const DEFAULT_TESTIMONIALS_HEADING = {label:"Research directions",title:"One computation. Many possibilities.",text:"Potential use cases for Velure, not customer testimonials or existing integrations."}
 export const DEFAULT_TESTIMONIALS = [{name:"Artificial intelligence",role:"Proposed use case",quote:"Reuse compatible embeddings and preprocessing outputs across independent workflows."},{name:"Blockchain analytics",role:"Proposed use case",quote:"Reuse normalized transaction datasets when chain snapshots and transformation rules match."},{name:"Scientific research",role:"Proposed use case",quote:"Share deterministic matrix and simulation outputs with explicit reproducibility requirements."},{name:"Software engineering",role:"Proposed use case",quote:"Find compatible build artifacts without repeating identical work."},{name:"Zero-knowledge",role:"Proposed use case",quote:"Reuse proofs only when statements, formats and verification contexts match."},{name:"Autonomous agents",role:"Proposed use case",quote:"Discover and request compatible computational outputs through a future developer interface."}] as SttTestimonial[]
 export const DEFAULT_TESTIMONIALS_PHOTO = photo("1500534314209-a25ddb2bd429", "Seven layers of blue ridges in evening haze", 1600)
-export const DEFAULT_CTA = {title:"Build beyond the first computation",text:"Explore the Velure product preview and its proposed computational economy.",primary:"Explore Studio",secondary:"Follow on X",photo:photo("1519681393784-d120267933ba", "A snowy mountain under a sky full of stars", 2000, "50% 70%"),flags:true} as SttCta
-export const DEFAULT_FOOTER = {text:"Compute Once. Build Beyond. An open infrastructure concept for reusable computation.",columns:[{title:"Explore",links:[{label:"Protocol",href:"#protocol"},{label:"Studio",href:"#studio"},{label:"Economy",href:"#economy"}]},{title:"Project",links:[{label:"X / @VelureCompute",href:PROJECT.xUrl},{label:"Developer source",href:"https://github.com/computevelure/velure-core"},{label:"Use cases",href:"#use-cases"}]}],social:[{label:"X / @VelureCompute",icon:"x",href:PROJECT.xUrl}],legal:"Product preview. Template by Kedhareswer Naidu (MIT, per supplied README).",photo:photo("1464822759023-fed622ff2c3b", "Pines and river flats below a snowy range", 2400, "50% 35%")} as SttFooter
+export const DEFAULT_CTA = {title:"Build beyond the first computation",text:"Explore reusable computation and inspect real local outputs in Velure Studio.",primary:"Explore Studio",secondary:"Follow on X",photo:photo("1519681393784-d120267933ba", "A snowy mountain under a sky full of stars", 2000, "50% 70%"),flags:true} as SttCta
+export const DEFAULT_FOOTER = {text:"Compute Once. Build Beyond. An open infrastructure concept for reusable computation.",columns:[{title:"Explore",links:[{label:"Protocol",href:"#protocol"},{label:"Studio",href:"#studio"},{label:"Capabilities",href:"#capabilities"}]},{title:"Project",links:[{label:"X / @VelureCompute",href:PROJECT.xUrl},{label:"Developer source",href:"https://github.com/computevelure/velure-core"},{label:"Use cases",href:"#use-cases"}]}],social:[{label:"X / @VelureCompute",icon:"x",href:PROJECT.xUrl}],legal:"Product preview. Template by Kedhareswer Naidu (MIT, per supplied README).",photo:photo("1464822759023-fed622ff2c3b", "Pines and river flats below a snowy range", 2400, "50% 35%")} as SttFooter
 // #endregion content
 
 /* ------------------------------------------------------------------ */
@@ -1611,10 +1611,7 @@ function Price({ value, reduced }: { value: number; reduced: boolean }) {
   return <span ref={ref}>{formatMoney(value)}</span>
 }
 
-function Pricing({ head, plans, reduced, onSelect, uid }: { head: SttPricing; plans: SttPlan[]; reduced: boolean; onSelect?: (p: SttPlan, b: "monthly" | "yearly") => unknown; uid: string }) {
-  const [billing, setBilling] = React.useState("monthly" as "monthly" | "yearly")
-  const [chosen, setChosen] = React.useState("")
-  const yearly = billing === "yearly"
+function Pricing({ head, plans, onExplore, uid }: { head: SttPricing; plans: SttPlan[]; onExplore: () => void; uid: string }) {
   const spot = (e: React.MouseEvent<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect()
     e.currentTarget.style.setProperty("--mx", e.clientX - r.left + "px")
@@ -1630,35 +1627,24 @@ function Pricing({ head, plans, reduced, onSelect, uid }: { head: SttPricing; pl
           </h2>
           <p className="stt-lede stt-lede-left" data-stt-reveal="">{head.text}</p>
         </div>
-        <div className="stt-billing" data-stt-reveal="">
-          <button type="button" data-on={!yearly ? "" : undefined} onClick={() => setBilling("monthly")}>{head.monthlyLabel}</button>
-          <Toggle on={yearly} label={head.yearlyLabel} onChange={(v) => setBilling(v ? "yearly" : "monthly")} />
-          <button type="button" data-on={yearly ? "" : undefined} onClick={() => setBilling("yearly")}>{head.yearlyLabel}</button>
-          <b className="stt-save" data-on={yearly ? "" : undefined}>Illustrative −{Math.round(head.discount * 100)}%</b>
-        </div>
+
       </div>
       <div className="stt-plans">
         {plans.map((p) => {
-          const pr = priceFor(p.price, billing, head.discount)
           return (
             <article key={p.id} className="stt-plan" data-featured={p.featured ? "" : undefined} onMouseMove={spot} data-stt-plan="">
               {p.featured && (
                 <div className="stt-ribbon" aria-hidden="true">
                   <Photo photo={head.ribbonPhoto} tone="golden" seed={8} small />
-                  <span>{head.ribbon} <Icon name="plus" size={11} /></span>
+                  <span>{head.ribbon}</span>
                 </div>
               )}
               <div className="stt-plan-inner">
                 <span className="stt-plan-icon"><Icon name={p.icon} size={30} /></span>
                 <h3>{p.name}</h3>
                 <p className="stt-plan-blurb">{p.blurb}</p>
-                <div className="stt-price">
-                  <strong>
-                    $<Price value={pr.perMonth} reduced={reduced} />
-                  </strong>
-                  <span className="stt-unit"><Icon name={p.unit.toLowerCase().includes("per") ? "user" : "users"} size={11} /> {p.unit}</span>
-                </div>
-                <span className="stt-billed">{yearly ? "per request, reuse scenario" : "per request, new execution"}</span>
+                <div className="stt-price stt-capability-word"><strong>{p.id === "compute" ? "Compute" : p.id === "reuse" ? "Reuse" : p.id === "verify" ? "Verify" : p.name}</strong></div>
+                <span className="stt-billed">{p.unit} · Velure Studio</span>
                 <ul className="stt-feats">
                   {p.features.map((f) => (
                     <li key={f}>
@@ -1667,25 +1653,7 @@ function Pricing({ head, plans, reduced, onSelect, uid }: { head: SttPricing; pl
                     </li>
                   ))}
                 </ul>
-                <button
-                  type="button"
-                  className={"stt-btn stt-btn-block " + (p.featured ? "stt-btn-dark" : "stt-btn-light")}
-                  data-chosen={chosen === p.id ? "" : undefined}
-                  onClick={() => {
-                    setChosen(p.id)
-                    if (onSelect) onSelect(p, billing)
-                  }}
-                >
-                  {chosen === p.id ? (
-                    <>
-                      <Icon name="check" size={14} /> Selected
-                    </>
-                  ) : (
-                    <>
-                      {p.cta} <Icon name="chev" size={13} />
-                    </>
-                  )}
-                </button>
+                <button type="button" className={"stt-btn stt-btn-block " + (p.featured ? "stt-btn-dark" : "stt-btn-light")} onClick={onExplore}>{p.cta}</button>
                 <span className="stt-renew">{head.note}</span>
               </div>
             </article>
@@ -2147,7 +2115,7 @@ export default function SummitTeamsTemplate(props: SummitTeamsTemplateProps) {
 
         <Features head={features} tabs={tabs} users={users} activity={activity} deals={deals} stages={stages} access={access} reduced={reduced} uid={uid} />
 
-        <Pricing head={pricing} plans={plans} reduced={reduced} onSelect={onSelectPlan} uid={uid} />
+        <Pricing head={pricing} plans={plans} onExplore={() => go("features")} uid={uid} />
 
         <Testimonials head={testimonialsHeading} items={testimonials} photo={testimonialsPhoto} reduced={reduced} uid={uid} />
 
@@ -2196,7 +2164,7 @@ export default function SummitTeamsTemplate(props: SummitTeamsTemplateProps) {
                 <ul>
                   {c.links.map((l) => (
                     <li key={l.label}>
-                      <a href={l.href} onClick={e=>{const dest: Record<string,SttSection>={"#protocol":"how","#studio":"features","#economy":"pricing","#use-cases":"testimonials"};if(dest[l.href]){e.preventDefault();go(dest[l.href])}}}>{l.label}</a>
+                      <a href={l.href} onClick={e=>{const dest: Record<string,SttSection>={"#protocol":"how","#studio":"features","#economy":"pricing","#capabilities":"pricing","#use-cases":"testimonials"};if(dest[l.href]){e.preventDefault();go(dest[l.href])}}}>{l.label}</a>
                     </li>
                   ))}
                 </ul>
@@ -2592,6 +2560,7 @@ const STT_CSS = `
 .stt-price{display:flex;align-items:center;gap:10px;margin-top:22px}
 .stt-price strong{font-size:44px;font-weight:600;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
 .stt-price strong span{display:inline-block}
+.stt-capability-word strong{font-size:clamp(32px,3.2vw,44px);letter-spacing:-.05em}
 .stt-unit{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:6px;font-size:10.5px;font-weight:550;background:#232327;color:#fff}
 .stt-plan[data-featured] .stt-unit{background:#08143F}
 .stt-billed{display:block;margin-top:8px;padding-bottom:20px;border-bottom:1px solid var(--stt-line-2);font-size:11.5px;color:var(--stt-dim)}
