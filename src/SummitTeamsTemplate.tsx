@@ -508,17 +508,15 @@ export const FLAG_COLORS = ["#0635BE", "#FAFAFA", "#2563EB", "#08143F", "#A9C5EF
 // #endregion logic
 
 // #region content
-const UNSPLASH = "https://images.unsplash.com/photo-"
-const photo = (id: string, alt: string, w: number, focus = "50% 50%") => ({ src: UNSPLASH + id + "?auto=format&fit=crop&w=" + w + "&q=80", alt, focus })
-const face = (id: string) => UNSPLASH + id + "?auto=format&fit=crop&w=160&h=160&q=80&crop=faces"
+const chromatic = (focus = "50% 50%"):SttPhoto => ({src:ASSET_BASE+"assets/chromatic-reference.webp",alt:"",focus})
 
 export const DEFAULT_BRAND = { name: "Velure Compute", tagline: "Open infrastructure for reusable computation." }
 export const DEFAULT_NAV = [{label:"Protocol",to:"how"},{label:"Studio",to:"features"},{label:"Capabilities",to:"pricing"},{label:"Use cases",to:"testimonials"}] as SttNavLink[]
-export const DEFAULT_HERO = {eyebrow:"Reusable computation",eyebrowTag:"Product preview",eyebrowFaces:[],title:["Compute Once.","Build Beyond."],text:"A proposed open infrastructure for finding, verifying and reusing computational work.",cta:"Explore Studio",photo:photo("1506905925346-21bda4d32df4", "Snowy peaks rising out of a sea of cloud at sunrise", 2400, "50% 60%")} as SttHero
+export const DEFAULT_HERO = {eyebrow:"Reusable computation",eyebrowTag:"Product preview",eyebrowFaces:[],title:["Compute Once.","Build Beyond."],text:"A proposed open infrastructure for finding, verifying and reusing computational work.",cta:"Explore Studio",photo:chromatic("50% 35%")} as SttHero
 export const DEFAULT_LOGOS = [{name:"IDENTITY",glyph:"ring",style:"caps"},{name:"ARTIFACTS",glyph:"s",style:"bold"},{name:"VERIFICATION",glyph:"drop",style:"light"},{name:"COMPOSITION",glyph:"wave",style:"mono"},{name:"SETTLEMENT",glyph:"burst",style:"bold"}] as SttLogo[]
-export const DEFAULT_HOW = {label:"The protocol",title:"Make computation reusable",text:"Identify a task, find compatible results, check requirements and resolve the output. Explore the proposed flow below.",cta:"Explore Studio",photo:photo("1469474968028-56623f02e42e", "Late light pouring over a mountain ridge", 1600, "50% 40%")}
+export const DEFAULT_HOW = {label:"The protocol",title:"Make computation reusable",text:"Identify a task, find compatible results, check requirements and resolve the output. Explore the proposed flow below.",cta:"Explore Studio",photo:chromatic("10% 55%")}
 export const DEFAULT_STEPS = [{title:"Identify the request",text:"Fingerprint code, input and runtime to identify compatible work.",card:"invite"},{title:"Resolve an artifact",text:"Inspect metadata and select the required verification method.",card:"roles"},{title:"Measure reuse",text:"Compare simulated executions and reuse opportunities.",card:"metrics"},{title:"Apply access policy",text:"Require compatible permissions and evidence before reusing an output.",card:"access"}] as SttStep[]
-export const DEFAULT_FEATURES = {label:"Velure Studio / preview",title:"A workspace for reusable computation",text:"Run local computations, inspect output hashes and dependencies, and track actual session activity. Workflow board, policy and economy remain illustrative.",photo:photo("1501785888041-af3ef285b470", "A rowboat on a glassy alpine lake under green peaks", 2200, "50% 55%")}
+export const DEFAULT_FEATURES = {label:"Velure Studio / preview",title:"A workspace for reusable computation",text:"Run local computations, inspect output hashes and dependencies, and track actual session activity. Workflow board, policy and economy remain illustrative.",photo:chromatic("50% 65%")}
 export const DEFAULT_TABS = [{label:"Artifact Explorer",view:"users"},{label:"Resolution Activity",view:"activity"},{label:"Workflow Composer",view:"pipeline"},{label:"Verification Policy",view:"access"}] as SttFeatureTab[]
 const todos = () => [{id:"t1",title:"Inspect input identity",tag:"Shared",date:"Sample",done:true},{id:"t2",title:"Review runtime version",tag:"Private",date:"Sample",done:false},{id:"t3",title:"Review provenance",tag:"Shared",date:"Sample",done:false}] as SttTodo[]
 export const DEFAULT_USERS = ["Transfer dataset","Embedding index","Matrix output","WASM build","State proof","Dataset transform","Token metadata","Research snapshot"].map((name,i)=>({id:"a"+i,name,email:"artifact/"+(i+1).toString().padStart(3,"0"),role:(["Replay","Attested","Signed"] as SttRole[])[i%3],status:"Sample",lastLogin:"v1.0",deals:i+1,projects:i%3+1,todos:todos()})) as SttUser[]
@@ -526,13 +524,13 @@ export const DEFAULT_ACTIVITY = {ranges:[{label:"7D",values:[42,48,45,60,58,72,6
 export const DEFAULT_STAGES = ["Requested","Resolved","Checked","Ready"]
 export const DEFAULT_DEALS = ["Normalize inputs","Prepare embeddings","Build WASM","Aggregate output","Inspect snapshot","Compute summary"].map((name,i)=>({id:"d"+i,name,company:"Task "+(i+1),value:(i+1)*10,stage:i%4,owner:"V"+(i+1)})) as SttDeal[]
 export const DEFAULT_ACCESS = {roles:["Producer","Consumer","Verifier"],permissions:[{label:"Publish artifact",grants:[true,false,false]},{label:"Read metadata",grants:[true,true,true]},{label:"Retrieve output",grants:[true,true,false]},{label:"Review evidence",grants:[true,false,true]},{label:"Update policy",grants:[true,false,false]}]} as SttAccess
-export const DEFAULT_PRICING = {label:"Core capabilities",title:"A better way to compute.",text:"Execute deterministic tasks, reuse compatible outputs and inspect the integrity of computational artifacts — all in the local Velure Studio.",monthlyLabel:"",yearlyLabel:"",discount:0,ribbon:"Computational reuse",note:"Available in the local Studio",ribbonPhoto:photo("1464822759023-fed622ff2c3b", "Pines and river flats below a snowy range", 900, "50% 40%")} as SttPricing
+export const DEFAULT_PRICING = {label:"Core capabilities",title:"A better way to compute.",text:"Execute deterministic tasks, reuse compatible outputs and inspect the integrity of computational artifacts — all in the local Velure Studio.",monthlyLabel:"",yearlyLabel:"",discount:0,ribbon:"Computational reuse",note:"Available in the local Studio",ribbonPhoto:chromatic("85% 10%")} as SttPricing
 export const DEFAULT_PLANS = [{id:"compute",name:"Deterministic execution",blurb:"Turn a computational request into a reproducible local output.",price:0,unit:"Execution",icon:"bolt",cta:"Explore computation",features:["Text analysis and normalization","Word frequency","Versioned task identity","Local output generation"]},{id:"reuse",name:"Reusable artifacts",blurb:"Resolve compatible work without repeating the same task.",price:0,unit:"Resolution",icon:"flag",cta:"Explore reuse",featured:true,features:["Exact-match request identity","Session-local artifact cache","Composable task dependencies","Actual session reuse metrics"]},{id:"verify",name:"Artifact integrity",blurb:"Inspect outputs and check their integrity before reuse.",price:0,unit:"Inspection",icon:"spark",cta:"Explore verification",features:["Input and output SHA-256","Full artifact identity","Output digest verification","Dependency inspection"]}] as SttPlan[]
 export const DEFAULT_TESTIMONIALS_HEADING = {label:"Research directions",title:"One computation. Many possibilities.",text:"Potential use cases for Velure, not customer testimonials or existing integrations."}
 export const DEFAULT_TESTIMONIALS = [{name:"Artificial intelligence",role:"Proposed use case",quote:"Reuse compatible embeddings and preprocessing outputs across independent workflows."},{name:"Blockchain analytics",role:"Proposed use case",quote:"Reuse normalized transaction datasets when chain snapshots and transformation rules match."},{name:"Scientific research",role:"Proposed use case",quote:"Share deterministic matrix and simulation outputs with explicit reproducibility requirements."},{name:"Software engineering",role:"Proposed use case",quote:"Find compatible build artifacts without repeating identical work."},{name:"Zero-knowledge",role:"Proposed use case",quote:"Reuse proofs only when statements, formats and verification contexts match."},{name:"Autonomous agents",role:"Proposed use case",quote:"Discover and request compatible computational outputs through a future developer interface."}] as SttTestimonial[]
-export const DEFAULT_TESTIMONIALS_PHOTO = photo("1500534314209-a25ddb2bd429", "Seven layers of blue ridges in evening haze", 1600)
-export const DEFAULT_CTA = {title:"Build beyond the first computation",text:"Explore reusable computation and inspect real local outputs in Velure Studio.",primary:"Explore Studio",secondary:"Follow on X",photo:photo("1519681393784-d120267933ba", "A snowy mountain under a sky full of stars", 2000, "50% 70%"),flags:true} as SttCta
-export const DEFAULT_FOOTER = {text:"Compute Once. Build Beyond. An open infrastructure concept for reusable computation.",columns:[{title:"Explore",links:[{label:"Protocol",href:"#protocol"},{label:"Studio",href:"#studio"},{label:"Capabilities",href:"#capabilities"}]},{title:"Project",links:[{label:"X / @VelureCompute",href:PROJECT.xUrl},{label:"Developer source",href:"https://github.com/computevelure/velure-core"},{label:"Use cases",href:"#use-cases"}]}],social:[{label:"X / @VelureCompute",icon:"x",href:PROJECT.xUrl}],legal:"Product preview. Template by Kedhareswer Naidu (MIT, per supplied README).",photo:photo("1464822759023-fed622ff2c3b", "Pines and river flats below a snowy range", 2400, "50% 35%")} as SttFooter
+export const DEFAULT_TESTIMONIALS_PHOTO = chromatic("80% 50%")
+export const DEFAULT_CTA = {title:"Build beyond the first computation",text:"Explore reusable computation and inspect real local outputs in Velure Studio.",primary:"Explore Studio",secondary:"Follow on X",photo:chromatic("30% 85%"),flags:true} as SttCta
+export const DEFAULT_FOOTER = {text:"Compute Once. Build Beyond. An open infrastructure concept for reusable computation.",columns:[{title:"Explore",links:[{label:"Protocol",href:"#protocol"},{label:"Studio",href:"#studio"},{label:"Capabilities",href:"#capabilities"}]},{title:"Project",links:[{label:"X / @VelureCompute",href:PROJECT.xUrl},{label:"Developer source",href:"https://github.com/computevelure/velure-core"},{label:"Use cases",href:"#use-cases"}]}],social:[{label:"X / @VelureCompute",icon:"x",href:PROJECT.xUrl}],legal:"Product preview. Template by Kedhareswer Naidu (MIT, per supplied README).",photo:chromatic("85% 10%")} as SttFooter
 // #endregion content
 
 /* ------------------------------------------------------------------ */
@@ -651,21 +649,15 @@ function RangeCanvas({ tone, seed, small, large }: { tone: SttTone; seed: number
 
 function Photo({ photo, tone, seed = 1, eager, small, large, className }: { photo: SttPhoto | null; tone: SttTone; seed?: number; eager?: boolean; small?: boolean; large?: boolean; className?: string }) {
   const [state, setState] = React.useState("loading")
-  const [waited, setWaited] = React.useState(false)
   const imgRef = React.useRef(null as HTMLImageElement | null)
   React.useEffect(() => {
     setState("loading")
     const im = imgRef.current
     if (im && im.complete) setState(im.naturalWidth ? "ready" : "error")
-    /* paint the range only if the photograph is not here almost at once */
-    const t = window.setTimeout(() => setWaited(true), 500)
-    return () => clearTimeout(t)
   }, [photo && photo.src])
-  const sky = (RANGE_TONES[tone] as RangeTone).sky.map((c) => "rgb(" + c.join(",") + ")")
-  const needRange = !photo || state === "error" || (waited && state !== "ready")
   return (
-    <div className={"stt-photo " + (className || "")} data-state={state} style={{ background: "linear-gradient(" + sky.join(",") + ")" }}>
-      {needRange && <RangeCanvas tone={tone} seed={seed} small={small} large={large} />}
+    <div className={"stt-photo stt-chromatic " + (className || "")} data-state={state} data-tone={tone} data-variant={seed}>
+      
       {photo && state !== "error" && (
         <img
           ref={imgRef}
@@ -2212,7 +2204,16 @@ function LogoGlyph({ glyph }: { glyph: SttLogo["glyph"] }) {
 /* ------------------------------------------------------------------ */
 
 const STT_CSS = `
-.stt-photo-img,.stt-range{filter:grayscale(1) sepia(1) hue-rotate(175deg) saturate(2.15) brightness(.84)}
+.stt-chromatic{isolation:isolate}
+.stt-chromatic::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 82% 10%,#2563EB 0%,#0635BE 24%,transparent 57%),radial-gradient(ellipse at 8% 90%,#A9C5EF 0%,#0635BE 22%,transparent 52%),#05060D;z-index:-1}
+.stt-chromatic .stt-photo-img{filter:none}
+.stt-chromatic[data-tone="alpenglow"] .stt-photo-img{transform:scale(1.12) rotate(180deg);filter:brightness(.78)}
+.stt-chromatic[data-tone="lake"] .stt-photo-img{transform:scale(1.05);filter:brightness(.9)}
+.stt-chromatic[data-tone="haze"] .stt-photo-img{transform:scaleX(-1) scale(1.1);filter:brightness(.82)}
+.stt-chromatic[data-tone="night"] .stt-photo-img{transform:scale(1.12) rotate(180deg);filter:brightness(.68)}
+.stt-chromatic[data-variant="2"] .stt-photo-img{filter:brightness(.82)}
+.stt-chromatic[data-variant="13"] .stt-photo-img{transform:scaleX(-1) scale(1.12);filter:brightness(.73)}
+.stt-chromatic[data-variant="8"] .stt-photo-img{filter:brightness(1.1)}
 .stt-hero-glow::after{content:"";position:absolute;inset:0;background-image:url("${ASSET_BASE}assets/chromatic-reference.webp");background-size:cover;background-position:center;opacity:.25;mix-blend-mode:screen}
 .stt-rail-logo .stt-mark{margin:auto}
 
@@ -2337,7 +2338,7 @@ const STT_CSS = `
 .stt-step-progress{position:absolute;left:0;top:0;height:1px;width:100%;background:var(--stt-accent);transform-origin:0 50%;transform:scaleX(0);animation:stt-fill linear forwards;box-shadow:0 0 12px var(--stt-accent)}
 .stt-try{align-self:flex-start;padding:0 12px 0 16px}
 
-.stt-how-visual{position:relative;min-height:440px;border-radius:var(--stt-r);overflow:hidden;background:#241a16;box-shadow:0 0 0 1px var(--stt-line) inset}
+.stt-how-visual{position:relative;min-height:440px;border-radius:var(--stt-r);overflow:hidden;background:#08143F;box-shadow:0 0 0 1px var(--stt-line) inset}
 .stt-how-media{position:absolute;inset:0;transform:scale(1.06);transform-origin:30% 50%}
 .stt-how-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,0) 30%,rgba(10,10,11,.45))}
 .stt-float-card{position:absolute;left:26%;top:15%;right:-36px;padding:20px 56px 22px 20px;border-radius:18px 0 0 18px;background:rgba(40,40,44,.72);box-shadow:0 0 0 1px rgba(255,255,255,.1) inset,0 30px 60px -20px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);min-height:280px}
@@ -2549,8 +2550,8 @@ const STT_CSS = `
 .stt-plan[data-featured]{background:#FAFAFA;color:#08143F;box-shadow:0 30px 70px -30px rgba(37,99,235,.35)}
 .stt-plan[data-featured]::before{background:radial-gradient(320px circle at var(--mx) var(--my),rgba(37,99,235,.14),transparent 60%)}
 .stt-ribbon{position:absolute;left:0;right:0;bottom:calc(100% - 22px);height:56px;border-radius:var(--stt-r) var(--stt-r) 0 0;overflow:hidden;z-index:0}
-.stt-ribbon>span{position:absolute;left:0;right:0;top:7px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:11.5px;font-weight:550;color:#1b120c;text-shadow:0 1px 0 rgba(255,255,255,.4)}
-.stt-ribbon .stt-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,228,200,.35),rgba(255,228,200,.1))}
+.stt-ribbon>span{position:absolute;left:0;right:0;top:7px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:11.5px;font-weight:550;color:#05060D;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.stt-ribbon .stt-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(169,197,239,.55),rgba(250,250,250,.2))}
 .stt-plan-inner{position:relative;z-index:1;display:flex;flex-direction:column;flex:1;padding:24px;border-radius:inherit;background:inherit}
 .stt-plan-icon{display:block;margin-bottom:26px;color:#d9d6cf}
 .stt-plan[data-featured] .stt-plan-icon{color:#08143F}
@@ -2630,7 +2631,7 @@ const STT_CSS = `
 .stt-totop{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.85)}
 .stt-totop:hover{color:#fff}
 
-.stt-photo{position:absolute;inset:0;overflow:hidden;background:#151316}
+.stt-photo{position:absolute;inset:0;overflow:hidden;background:#05060D}
 .stt-range{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;opacity:0;transition:opacity 1s ease}
 .stt-range[data-painted]{opacity:1}
 .stt-hero-media .stt-range{top:9%}

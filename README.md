@@ -33,7 +33,7 @@ npm run preview
 
 ## Adaptation and validation
 
-- Original layout, scroll-driven animation code, hero clip and parallax, auto-advancing steps, carousel, marquees, chart transitions, workflow FLIP animations, pricing card effects, flags and footer motion retained in source. Original mountain imagery retained and color-graded in blue; the supplied chromatic background is layered into the existing hero glow. External photo URLs remain from the template; the original seeded Canvas fallback remains. Remote photo availability was not tested.
+- Original layout, scroll-driven animation code, hero clip and parallax, auto-advancing steps, carousel, marquees, chart transitions, workflow FLIP animations, pricing card effects, flags and footer motion retained in source. All active landscape imagery has been replaced with the supplied local chromatic-reference.webp, using section-specific framing, luminance and color treatments. The loading/error background is a local CSS chromatic field; the original mountain Canvas renderer is retained in source but no longer rendered in the active website. Original template source remains unchanged.
 - Logo mark extracted from the original supplied image by pixel alpha masking and cropping; no vector redrawing. Original reference assets included.
 - Demo partners replaced by protocol components; testimonials replaced by proposed use cases; pricing cards adapted into Compute, Reuse and Verify capability cards. No live network metrics, customer reviews or partnerships are asserted.
 - Studio supports four deterministic local tasks, an artifact inspector and actual session activity. Seeded artifacts, workflow board and policy toggles are illustrative. UI policy flags do not enforce the local resolver cache. No backend, blockchain, SDK, network settlement or actual attestations included.
@@ -44,3 +44,7 @@ npm run preview
 ## Attribution
 
 The supplied root README identifies the template as MIT, author Kedhareswer Naidu (https://kedhar.pages.dev), demo https://kedhar-components.pages.dev/#summit-teams-template. No separate LICENSE file or full copyright notice was supplied. Original README files and source are retained. See NOTICE.md; verify the original license/copyright notice and Unsplash photo terms before public release.
+
+## V2.2 visual adaptation
+
+The hero, protocol, Studio, capability ribbon, use cases, final CTA and footer use the owner-supplied chromatic image rather than remote landscape photos. Existing GSAP selectors, image reveal transitions, layouts and interaction components are retained. No new dependencies.
