@@ -1790,23 +1790,33 @@ function PrayerFlags() {
 /* ------------------------------------------------------------------ */
 
 function SocialPopup() {
-  const [open,setOpen] = React.useState(false)
+  const [open,setOpen] = React.useState<"x"|"ca"|null>(null)
+  const [copyStatus,setCopyStatus] = React.useState("")
   const wrapRef = React.useRef<HTMLDivElement|null>(null)
-  const buttonRef = React.useRef<HTMLButtonElement|null>(null)
+  const xRef = React.useRef<HTMLButtonElement|null>(null)
+  const caRef = React.useRef<HTMLButtonElement|null>(null)
   const popupId = React.useId()
+  const toggle=(next:"x"|"ca")=>{setCopyStatus("");setOpen(v=>v===next?null:next)}
   React.useEffect(()=>{
     if(!open) return
-    const outside = (e:PointerEvent)=>{if(!wrapRef.current?.contains(e.target as Node))setOpen(false)}
-    const key = (e:KeyboardEvent)=>{if(e.key==="Escape"){setOpen(false);buttonRef.current?.focus()}}
+    const outside = (e:PointerEvent)=>{if(!wrapRef.current?.contains(e.target as Node))setOpen(null)}
+    const key = (e:KeyboardEvent)=>{if(e.key==="Escape"){setOpen(null);(open==="x"?xRef:caRef).current?.focus()}}
     document.addEventListener("pointerdown",outside)
     document.addEventListener("keydown",key)
     return ()=>{document.removeEventListener("pointerdown",outside);document.removeEventListener("keydown",key)}
   },[open])
-  return <div className="stt-x-wrap" ref={wrapRef}>
-    <button ref={buttonRef} type="button" className="stt-x-trigger" aria-label="Velure Compute on X" aria-expanded={open} aria-controls={popupId} onClick={()=>setOpen(v=>!v)}><Icon name="x" size={17}/></button>
-    {open && <div className="stt-x-pop" id={popupId}>
+  return <div className="stt-x-wrap stt-project-popups" ref={wrapRef}>
+    <button ref={xRef} type="button" className="stt-x-trigger" aria-label="Velure Compute on X" aria-expanded={open==="x"} aria-controls={open==="x"?popupId:undefined} onClick={()=>toggle("x")}><Icon name="x" size={17}/></button>
+    {PROJECT.contractAddress && <button ref={caRef} type="button" className="stt-x-trigger stt-ca-trigger" aria-label="Token contract address" aria-expanded={open==="ca"} aria-controls={open==="ca"?popupId:undefined} onClick={()=>toggle("ca")}>CA</button>}
+    {open==="x" && <div className="stt-x-pop" id={popupId}>
       <span className="stt-x-caption">FOLLOW VELURE</span>
-      <a className="stt-x-profile" href={PROJECT.xUrl} target="_blank" rel="noopener noreferrer" onClick={()=>setOpen(false)}><BrandMark size={26}/><span><strong>Velure Compute</strong><small>@VelureCompute</small></span><Icon name="x" size={14}/></a>
+      <a className="stt-x-profile" href={PROJECT.xUrl} target="_blank" rel="noopener noreferrer" onClick={()=>setOpen(null)}><BrandMark size={26}/><span><strong>Velure Compute</strong><small>@VelureCompute</small></span><Icon name="x" size={14}/></a>
+    </div>}
+    {open==="ca" && <div className="stt-x-pop stt-ca-pop" id={popupId}>
+      <span className="stt-x-caption">{PROJECT.ticker} · TOKEN CONTRACT</span>
+      <code className="stt-ca-address">{PROJECT.contractAddress}</code>
+      <button type="button" className="stt-ca-copy" onClick={async()=>{try{await navigator.clipboard.writeText(PROJECT.contractAddress);setCopyStatus("Copied")}catch{setCopyStatus("Select the address to copy manually")}}}>{copyStatus==="Copied"?"Copied":"Copy address"}</button>
+      <span className="stt-ca-status" role="status">{copyStatus}</span>
     </div>}
   </div>
 }
@@ -2264,6 +2274,15 @@ const STT_CSS = `
 .stt-links a[aria-current]::after{content:"";position:absolute;left:50%;bottom:1px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--stt-accent)}
 .stt-nav-cta{display:flex;align-items:center;gap:6px;justify-self:end}
 .stt-x-wrap{position:relative;flex:none;z-index:2}
+.stt-project-popups{display:flex;align-items:center;gap:6px}
+.stt-ca-trigger{font-size:11px;font-weight:650;letter-spacing:.04em}
+.stt-ca-pop{width:248px;max-width:calc(100vw - 38px)}
+.stt-ca-address{display:block;overflow-wrap:anywhere;user-select:all;padding:8px 6px;color:#fff;font-size:11px;line-height:1.5}
+.stt-ca-copy{display:block;width:100%;border:1px solid rgba(169,197,239,.28);border-radius:999px;padding:9px;color:white;background:rgba(95,139,255,.17);cursor:pointer;font-size:12px}
+.stt-ca-copy:hover{background:rgba(95,139,255,.3)}
+.stt-ca-copy:focus-visible{outline:2px solid #A9C5EF;outline-offset:2px}
+.stt-ca-status{display:block;color:#A9C5EF;font-size:10px;margin:4px 3px 0}
+@media(max-width:400px){.stt-project-popups{gap:4px}.stt-project-popups .stt-x-trigger{width:36px;height:36px}.stt-ca-pop{width:220px}}
 .stt-x-trigger{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.24);border-radius:50%;color:#fff;background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(34,76,170,.14));box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 5px 18px rgba(0,0,0,.16);-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);cursor:pointer;transition:transform .24s,background .24s,box-shadow .24s}
 .stt-x-trigger:hover,.stt-x-trigger[aria-expanded="true"]{background:rgba(95,139,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 20px rgba(38,99,235,.25);transform:translateY(-1px)}
 .stt-x-trigger:focus-visible,.stt-x-profile:focus-visible{outline:2px solid #A9C5EF;outline-offset:3px}

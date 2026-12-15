@@ -2,6 +2,8 @@
 
 Compute Once. Build Beyond.
 
+**$VELURE token contract address:** `0x567b3cd286872b7b76e3f9c4028fb54f1f65a47b` (project-owner supplied; distinct from the undeployed artifact commitment registry).
+
 This project adapts the supplied Summit Teams Template by Kedhareswer Naidu, not a replacement implementation. The untouched supplied component, two demos and README files are preserved under `original-template/`. The active source is `src/SummitTeamsTemplate.tsx`. React, TypeScript, GSAP and ScrollTrigger are retained; the original component uses scoped CSS and Canvas 2D procedural scenery, not WebGL or Three.js. Vite is added solely to supply the missing standalone application scaffold.
 
 ## Local development (Node 22 recommended)
@@ -29,7 +31,7 @@ npm run preview
 
 ## Project configuration
 
-`src/project.ts`: The CA interface has been removed. The X URL uses the project-owner supplied handle @VelureCompute. No contract address is displayed. No production credentials required.
+`src/project.ts`: The token CA and X URL are project-owner supplied. The header CA popup displays the token address with a copy button. No production credentials required. This address is not the artifact commitment registry deployment address.
 
 ## Adaptation and validation
 
@@ -37,7 +39,7 @@ npm run preview
 - Logo mark extracted from the original supplied image by pixel alpha masking and cropping; no vector redrawing. Original reference assets included.
 - Demo partners replaced by protocol components; testimonials replaced by proposed use cases; pricing cards adapted into Compute, Reuse and Verify capability cards. No live network metrics, customer reviews or partnerships are asserted.
 - Studio supports four deterministic local tasks, an artifact inspector and actual session activity. Seeded artifacts, workflow board and policy toggles are illustrative. UI policy flags do not enforce the local resolver cache. The public Studio is browser-local; the separate engineering repositories implement local backend components. No hosted backend, on-chain integration, network settlement or actual attestations are connected to this website.
-- Original waitlist/CA dialog removed. Compact glass X popup links to @VelureCompute. Capability cards navigate to Studio; no price or sale UI remains.
+- Original waitlist dialog removed. Compact glass X popup links to @VelureCompute; the adjacent CA popup displays the token address. Capability cards navigate to Studio; no price or sale UI remains.
 - PASS: TypeScript syntax transpilation (all active .ts/.tsx files and Vite config); unit tests for SHA-256 identity, initial computation, repeated exact match and different-input miss; output counts.
 - GitHub Actions has successfully built and deployed V2. Browser runtime, desktop/mobile rendering, visual comparison and end-to-end interactions have not been independently verified. Subsequent revisions require their own build and deployment checks.
 
