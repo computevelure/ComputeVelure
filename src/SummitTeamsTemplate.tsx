@@ -3,7 +3,7 @@
 import * as React from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { resolveText } from "./resolver"
+import { resolveTask, TASKS, checkIntegrity, type Task, type TextResult } from "./resolver"
 import { PROJECT, ASSET_BASE } from "./project"
 
 /* ------------------------------------------------------------------ */
@@ -40,6 +40,8 @@ export type SttUser = {
   deals: number
   projects: number
   todos: SttTodo[]
+  result?: TextResult
+  resolvedAt?: string
 }
 export type SttFeatureTab = { label: string; view: "users" | "activity" | "pipeline" | "access" }
 export type SttDeal = { id: string; name: string; company: string; value: number; stage: number; owner: string }
@@ -516,7 +518,7 @@ export const DEFAULT_HERO = {eyebrow:"Reusable computation",eyebrowTag:"Product 
 export const DEFAULT_LOGOS = [{name:"IDENTITY",glyph:"ring",style:"caps"},{name:"ARTIFACTS",glyph:"s",style:"bold"},{name:"VERIFICATION",glyph:"drop",style:"light"},{name:"COMPOSITION",glyph:"wave",style:"mono"},{name:"SETTLEMENT",glyph:"burst",style:"bold"}] as SttLogo[]
 export const DEFAULT_HOW = {label:"The protocol",title:"Make computation reusable",text:"Identify a task, find compatible results, check requirements and resolve the output. Explore the proposed flow below.",cta:"Explore Studio",photo:photo("1469474968028-56623f02e42e", "Late light pouring over a mountain ridge", 1600, "50% 40%")}
 export const DEFAULT_STEPS = [{title:"Identify the request",text:"Fingerprint code, input and runtime to identify compatible work.",card:"invite"},{title:"Resolve an artifact",text:"Inspect metadata and select the required verification method.",card:"roles"},{title:"Measure reuse",text:"Compare simulated executions and reuse opportunities.",card:"metrics"},{title:"Apply access policy",text:"Require compatible permissions and evidence before reusing an output.",card:"access"}] as SttStep[]
-export const DEFAULT_FEATURES = {label:"Velure Studio / preview",title:"A workspace for reusable computation",text:"Try a real local text computation and its exact-match reuse. Other panels use illustrative data; no live network or on-chain verification.",photo:photo("1501785888041-af3ef285b470", "A rowboat on a glassy alpine lake under green peaks", 2200, "50% 55%")}
+export const DEFAULT_FEATURES = {label:"Velure Studio / preview",title:"A workspace for reusable computation",text:"Run local computations, inspect output hashes and dependencies, and track actual session activity. Workflow board, policy and economy remain illustrative.",photo:photo("1501785888041-af3ef285b470", "A rowboat on a glassy alpine lake under green peaks", 2200, "50% 55%")}
 export const DEFAULT_TABS = [{label:"Artifact Explorer",view:"users"},{label:"Resolution Activity",view:"activity"},{label:"Workflow Composer",view:"pipeline"},{label:"Verification Policy",view:"access"}] as SttFeatureTab[]
 const todos = () => [{id:"t1",title:"Inspect input identity",tag:"Shared",date:"Sample",done:true},{id:"t2",title:"Review runtime version",tag:"Private",date:"Sample",done:false},{id:"t3",title:"Review provenance",tag:"Shared",date:"Sample",done:false}] as SttTodo[]
 export const DEFAULT_USERS = ["Transfer dataset","Embedding index","Matrix output","WASM build","State proof","Dataset transform","Token metadata","Research snapshot"].map((name,i)=>({id:"a"+i,name,email:"artifact/"+(i+1).toString().padStart(3,"0"),role:(["Replay","Attested","Signed"] as SttRole[])[i%3],status:"Sample",lastLogin:"v1.0",deals:i+1,projects:i%3+1,todos:todos()})) as SttUser[]
@@ -530,7 +532,7 @@ export const DEFAULT_TESTIMONIALS_HEADING = {label:"Research directions",title:"
 export const DEFAULT_TESTIMONIALS = [{name:"Artificial intelligence",role:"Proposed use case",quote:"Reuse compatible embeddings and preprocessing outputs across independent workflows."},{name:"Blockchain analytics",role:"Proposed use case",quote:"Reuse normalized transaction datasets when chain snapshots and transformation rules match."},{name:"Scientific research",role:"Proposed use case",quote:"Share deterministic matrix and simulation outputs with explicit reproducibility requirements."},{name:"Software engineering",role:"Proposed use case",quote:"Find compatible build artifacts without repeating identical work."},{name:"Zero-knowledge",role:"Proposed use case",quote:"Reuse proofs only when statements, formats and verification contexts match."},{name:"Autonomous agents",role:"Proposed use case",quote:"Discover and request compatible computational outputs through a future developer interface."}] as SttTestimonial[]
 export const DEFAULT_TESTIMONIALS_PHOTO = photo("1500534314209-a25ddb2bd429", "Seven layers of blue ridges in evening haze", 1600)
 export const DEFAULT_CTA = {title:"Build beyond the first computation",text:"Explore the Velure product preview and its proposed computational economy.",primary:"Explore Studio",secondary:"Follow on X",photo:photo("1519681393784-d120267933ba", "A snowy mountain under a sky full of stars", 2000, "50% 70%"),flags:true} as SttCta
-export const DEFAULT_FOOTER = {text:"Compute Once. Build Beyond. An open infrastructure concept for reusable computation.",columns:[{title:"Explore",links:[{label:"Protocol",href:"#protocol"},{label:"Studio",href:"#studio"},{label:"Economy",href:"#economy"}]},{title:"Project",links:[{label:"X / @VelureCompute",href:PROJECT.xUrl},{label:"Use cases",href:"#use-cases"}]}],social:[{label:"X / @VelureCompute",icon:"x",href:PROJECT.xUrl}],legal:"Product preview. Template by Kedhareswer Naidu (MIT, per supplied README).",photo:photo("1464822759023-fed622ff2c3b", "Pines and river flats below a snowy range", 2400, "50% 35%")} as SttFooter
+export const DEFAULT_FOOTER = {text:"Compute Once. Build Beyond. An open infrastructure concept for reusable computation.",columns:[{title:"Explore",links:[{label:"Protocol",href:"#protocol"},{label:"Studio",href:"#studio"},{label:"Economy",href:"#economy"}]},{title:"Project",links:[{label:"X / @VelureCompute",href:PROJECT.xUrl},{label:"Developer source",href:"https://github.com/computevelure/velure-core"},{label:"Use cases",href:"#use-cases"}]}],social:[{label:"X / @VelureCompute",icon:"x",href:PROJECT.xUrl}],legal:"Product preview. Template by Kedhareswer Naidu (MIT, per supplied README).",photo:photo("1464822759023-fed622ff2c3b", "Pines and river flats below a snowy range", 2400, "50% 35%")} as SttFooter
 // #endregion content
 
 /* ------------------------------------------------------------------ */
@@ -1031,12 +1033,16 @@ function UsersView({ users, setUsers, reduced }: { users: SttUser[]; setUsers: (
   const [selected, setSelected] = React.useState(users[0] ? users[0].id : "")
   const [mode, setMode] = React.useState("all")
   const [invite, setInvite] = React.useState("")
+  const [task,setTask] = React.useState<Task>("text-analysis")
+  const [busy,setBusy] = React.useState(false)
+  const [integrity,setIntegrity] = React.useState("")
   const [taskError, setTaskError] = React.useState("")
   const [todosOpen, setTodosOpen] = React.useState(true)
   const detailRef = React.useRef(null as HTMLDivElement | null)
   const listRef = React.useRef(null as HTMLDivElement | null)
   const rows = filterUsers(users, query, role)
   const user = users.find((u) => u.id === selected) || null
+  React.useEffect(()=>setIntegrity(""),[selected])
 
   React.useEffect(() => {
     if (reduced || !detailRef.current) return
@@ -1048,13 +1054,13 @@ function UsersView({ users, setUsers, reduced }: { users: SttUser[]; setUsers: (
 
   const addInvite = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!invite.trim()) return
-    let result: Awaited<ReturnType<typeof resolveText>>
-    try { result = await resolveText(invite) } catch { setTaskError("Cannot resolve this task. Open on localhost or HTTPS."); return }
-    const name = result.mode === "reuse" ? "Reused text analysis" : "New text analysis"
+    if (!invite.trim() || busy) return
+    setBusy(true)
+    let result: TextResult
+    try { result = await resolveTask(task,invite) } catch { setTaskError("Cannot resolve this task. Use HTTPS and no more than 50,000 characters."); return } finally { setBusy(false) }
+    const name = TASKS.find(t=>t.id===result.task)?.label ?? result.task
     const id = "local-" + crypto.randomUUID()
-    setUsers((u) => [{ id, name, email: result.id.slice(0,12), role: "Local", status: "Local", lastLogin: `${result.words} words / ${result.characters} chars`, deals: result.mode === "reuse" ? 1 : 0, projects: 0, todos: [{id:"local",title:"Exact input + version cache key",tag:"Private",date:"Local only",done:true}] }, ...u])
-    setInvite("")
+    setUsers((u) => [{ id, name, email: result.id.slice(0,12), role: "Local", status: "Local", lastLogin: result.mode === "reuse" ? "Reused output" : "New output", deals: result.mode === "reuse" ? 1 : 0, projects: result.dependencies.length, result, resolvedAt:new Date().toISOString(), todos: [{id:"local",title:"Exact input + version cache key",tag:"Private",date:"Local only",done:true}] }, ...u])
     setTaskError("")
     setSelected(id)
     setMode("all")
@@ -1074,7 +1080,7 @@ function UsersView({ users, setUsers, reduced }: { users: SttUser[]; setUsers: (
       <div className="stt-users-main">
         <div className="stt-app-title">
           <h3>Artifact Explorer</h3>
-          <span>Inspect sample artifacts or run a real local text computation.</span>
+          <span>Run a computation, inspect its output and repeat the exact request to reuse it.</span>
         </div>
         <div className="stt-toolbar">
           <div className="stt-seg stt-seg-sm" role="tablist" aria-label="Artifacts">
@@ -1094,9 +1100,9 @@ function UsersView({ users, setUsers, reduced }: { users: SttUser[]; setUsers: (
         {mode === "invite" && (
           <form className="stt-invite-form" onSubmit={addInvite}>
             <Icon name="mail" size={14} />
-            <input value={invite} onChange={(e) => setInvite(e.target.value)} placeholder="Enter text to compute" aria-label="Input text" autoFocus />
-            <span>Text analysis v1</span>
-            <button type="submit" className="stt-btn stt-btn-light stt-btn-sm" disabled={!invite.trim()}>Resolve</button>
+            <input value={invite} onChange={(e) => setInvite(e.target.value)} placeholder="Enter text to compute" aria-label="Input text" maxLength={50000} autoFocus />
+            <select aria-label="Computation type" value={task} onChange={e=>setTask(e.target.value as Task)}>{TASKS.map(t=><option key={t.id} value={t.id}>{t.label}</option>)}</select>
+            <button type="submit" className="stt-btn stt-btn-light stt-btn-sm" disabled={!invite.trim()||busy}>{busy?"Resolving…":"Resolve"}</button>
           </form>
         )}
         {taskError && <p role="alert" className="stt-hint">{taskError}</p>}
@@ -1146,6 +1152,12 @@ function UsersView({ users, setUsers, reduced }: { users: SttUser[]; setUsers: (
               </div>
             </div>
             <div className="stt-mini-label">Artifact metadata</div>
+            {user.result && <div className="stt-artifact-inspector">
+              <dl>{[["Mode",user.result.mode],["Resolution time",user.result.elapsedMs.toFixed(2)+" ms"],["Task identity",user.result.id],["Input SHA-256",user.result.inputHash],["Output SHA-256",user.result.outputHash]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+              <div className="stt-mini-label">Output</div><pre>{user.result.output}</pre>
+              {user.result.dependencies.length>0 && <><div className="stt-mini-label">Dependency graph</div><div className="stt-dependency-chain">{user.result.dependencies.map(d=><div key={d.id}><strong>{d.task}</strong><small>{d.id.slice(0,16)} · {d.mode} on creation</small></div>)}<div><strong>Workflow output</strong><small>{user.result.id.slice(0,16)}</small></div></div></>}
+              <button type="button" className="stt-btn stt-btn-light stt-btn-sm" onClick={async()=>{try{setIntegrity(await checkIntegrity(user.result!)?"Output hash matches":"Output hash mismatch")}catch{setIntegrity("Integrity check unavailable")}}}>Check integrity</button><small role="status">{integrity}</small>
+            </div>}
             <div className="stt-metric">
               <span className="stt-metric-ic"><Icon name="briefcase" size={13} /></span>
               <div><strong>Reuse count</strong><span>{user.deals} {user.role === "Local" ? "local hits" : "sample uses"}</span></div>
@@ -1174,10 +1186,10 @@ function UsersView({ users, setUsers, reduced }: { users: SttUser[]; setUsers: (
                   </label>
                 ))}
             </div>
-            <div className="stt-status-row">
+            {!user.result && <div className="stt-status-row">
               <span>Sample reuse flag</span>
               <Toggle small on={(user.status === "Sample" || user.status === "Local")} label="Sample reuse flag" onChange={setStatus} />
-            </div>
+            </div>}
           </div>
         ) : (
           <div className="stt-details-empty">
@@ -1193,7 +1205,7 @@ function UsersView({ users, setUsers, reduced }: { users: SttUser[]; setUsers: (
 function ActivityView({ data, reduced, inView }: { data: SttActivity; reduced: boolean; inView: boolean }) {
   const [range, setRange] = React.useState(0)
   const [hover, setHover] = React.useState(-1)
-  const [feed, setFeed] = React.useState(data.feed.slice(0, 5).map((f, i) => ({ ...f, key: "f" + i })))
+  const feed = data.feed.slice(0, 5).map((f,i)=>({...f,key:"f"+i+"-"+f.when}))
   const lineRef = React.useRef(null as SVGPathElement | null)
   const areaRef = React.useRef(null as SVGPathElement | null)
   const first = React.useRef(true)
@@ -1226,18 +1238,7 @@ function ActivityView({ data, reduced, inView }: { data: SttActivity; reduced: b
     return () => {
       t.kill()
     }
-  }, [range, reduced])
-
-  React.useEffect(() => {
-    if (reduced || !inView) return
-    let n = 5
-    const id = window.setInterval(() => {
-      const next = data.feed[n % data.feed.length]
-      n++
-      setFeed((f) => [{ ...next, when: "now", key: "f" + n }, ...f].slice(0, 5))
-    }, 3800)
-    return () => clearInterval(id)
-  }, [reduced, inView, data.feed])
+  }, [range, reduced, paths.line, paths.area])
 
   const onMove = (e: React.MouseEvent<SVGSVGElement>) => {
     const r = e.currentTarget.getBoundingClientRect()
@@ -1251,7 +1252,7 @@ function ActivityView({ data, reduced, inView }: { data: SttActivity; reduced: b
     <div className="stt-activity">
       <div className="stt-app-title">
         <h3>Resolution activity</h3>
-        <span>Illustrative request history, not network telemetry.</span>
+        <span>Actual requests in this browser session. No network telemetry.</span>
       </div>
       <div className="stt-kpis">
         {data.kpis.map((k) => (
@@ -1265,14 +1266,14 @@ function ActivityView({ data, reduced, inView }: { data: SttActivity; reduced: b
       <div className="stt-activity-grid">
         <div className="stt-chart-card">
           <div className="stt-chart-head">
-            <span>Sample requests</span>
+            <span>Session requests</span>
             <div className="stt-seg stt-seg-sm" role="radiogroup" aria-label="Range">
               {data.ranges.map((r, i) => (
                 <button key={r.label} type="button" role="radio" aria-checked={range === i} data-on={range === i ? "" : undefined} onClick={() => setRange(i)}>{r.label}</button>
               ))}
             </div>
           </div>
-          <svg className="stt-chart" viewBox={"0 0 " + W + " " + H} preserveAspectRatio="none" onMouseMove={onMove} onMouseLeave={() => setHover(-1)} role="img" aria-label={"Sample requests, " + data.ranges[range].label}>
+          <svg className="stt-chart" viewBox={"0 0 " + W + " " + H} preserveAspectRatio="none" onMouseMove={onMove} onMouseLeave={() => setHover(-1)} role="img" aria-label={"Session requests, " + data.ranges[range].label}>
             <defs>
               <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="var(--stt-accent)" stopOpacity="0.35" />
@@ -1288,15 +1289,16 @@ function ActivityView({ data, reduced, inView }: { data: SttActivity; reduced: b
           </svg>
           {hp && (
             <div className="stt-tip" style={{ left: (hp[0] / W) * 100 + "%", top: (hp[1] / H) * 100 + "%" }}>
-              {data.ranges[range].values[hover]} active
+              {data.ranges[range].values[hover]} requests
             </div>
           )}
         </div>
         <div className="stt-feed">
           <div className="stt-chart-head">
-            <span><i className="stt-live" /> Sample feed</span>
+            <span><i className="stt-live" /> Session feed</span>
           </div>
           <ul>
+            {!feed.length && <li className="stt-empty">Run a task in Artifact Explorer to begin.</li>}
             {feed.map((f) => (
               <li key={f.key} className="stt-feed-item">
                 <Avatar name={f.who} size={22} />
@@ -1348,7 +1350,7 @@ function PipelineView({ deals: initial, stages, reduced }: { deals: SttDeal[]; s
       <div className="stt-app-title stt-app-title-row">
         <div>
           <h3>Workflow Composer</h3>
-          <span>Move sample tasks through the workflow. No remote jobs are executed.</span>
+          <span>Move illustrative tasks through the board, or run Normalize + frequency in Artifact Explorer to inspect real local dependencies.</span>
         </div>
         <div className="stt-pipe-sum">
           <span>Pending <b>{String(open)+" units"}</b></span>
@@ -1478,6 +1480,9 @@ function Features({ head, tabs, users: initialUsers, activity, deals, stages, ac
   const [tab, setTab] = React.useState(0)
   const [users, setUsersState] = React.useState(initialUsers)
   const setUsers = (fn: (u: SttUser[]) => SttUser[]) => setUsersState(fn)
+  const session = users.filter(u=>u.result).slice().reverse()
+  const hits=session.filter(u=>u.result?.mode==="reuse").length
+  const sessionActivity:SttActivity={ranges:[12,24,48].map(n=>({label:"Last "+n,values:Array.from({length:n},(_,i)=>Math.max(0,session.length-n+i+1))})),kpis:[{label:"Session requests",value:String(session.length),delta:"local"},{label:"Reuse rate",value:session.length?Math.round(hits/session.length*100)+"%":"0%",delta:"local"},{label:"Executions avoided",value:String(hits),delta:"top-level"}],feed:session.slice().reverse().slice(0,5).map(u=>({who:u.name,what:u.result?.mode==="reuse"?"reused output":"executed locally",when:u.resolvedAt?new Date(u.resolvedAt).toLocaleTimeString():"session"}))}
   const tabsRef = React.useRef(null as HTMLDivElement | null)
   const barRef = React.useRef(null as HTMLSpanElement | null)
   const panelRef = React.useRef(null as HTMLDivElement | null)
@@ -1561,7 +1566,7 @@ function Features({ head, tabs, users: initialUsers, activity, deals, stages, ac
             </nav>
             <div className="stt-panel" id={uid + "-panel"} role="tabpanel" aria-labelledby={uid + "-tab" + tab} ref={panelRef}>
               {view === "users" && <UsersView users={users} setUsers={setUsers} reduced={reduced} />}
-              {view === "activity" && <ActivityView data={activity} reduced={reduced} inView={inView} />}
+              {view === "activity" && <ActivityView data={sessionActivity} reduced={reduced} inView={inView} />}
               {view === "pipeline" && <PipelineView deals={deals} stages={stages} reduced={reduced} />}
               {view === "access" && <AccessView access={access} reduced={reduced} />}
             </div>
@@ -2455,6 +2460,14 @@ const STT_CSS = `
 .stt-invite-form input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:13px;color:var(--stt-text)}
 .stt-invite-form select{height:30px;padding:0 8px;border-radius:8px;border:0;background:rgba(255,255,255,.08);font-size:12px;color:var(--stt-text)}
 .stt-invite-form select option{background:#101E46}
+.stt-artifact-inspector{display:flex;flex-direction:column;gap:9px;padding:12px;border-radius:12px;background:rgba(37,99,235,.07);box-shadow:0 0 0 1px var(--stt-line) inset;min-width:0}
+.stt-artifact-inspector dl{display:grid;gap:8px;margin:0}
+.stt-artifact-inspector dt,.stt-artifact-inspector small{font-size:10px;color:var(--stt-mute)}
+.stt-artifact-inspector dd{margin:2px 0 0;font-size:11px;overflow-wrap:anywhere;font-family:ui-monospace,monospace}
+.stt-artifact-inspector pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:140px;overflow:auto;margin:0;font:11px/1.5 ui-monospace,monospace;color:var(--stt-text)}
+.stt-dependency-chain{display:grid;gap:6px}
+.stt-dependency-chain>div{padding:8px;border-radius:8px;background:rgba(255,255,255,.05);border-left:2px solid var(--stt-accent);display:grid;gap:3px;font-size:11px}
+@media(max-width:760px){.stt-invite-form{flex-wrap:wrap}.stt-invite-form input{flex:1 1 75%}.stt-invite-form select{max-width:65%}}
 .stt-table{flex:1;min-height:0;overflow:auto;border-radius:12px;box-shadow:0 0 0 1px var(--stt-line) inset;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
 .stt-tr{display:grid;grid-template-columns:1.25fr 1.4fr .8fr .9fr;align-items:center;gap:10px;padding:9px 14px;font-size:12.5px;border-bottom:1px solid var(--stt-line);cursor:pointer;transition:background-color .2s}
 .stt-tr:hover{background:rgba(255,255,255,.035)}
